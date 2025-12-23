@@ -198,6 +198,17 @@
             }
         }
         
+        // Update dragon movement based on keyboard input
+        function updateDragonMovement() {
+            dragon.dx = 0;
+            dragon.dy = 0;
+            
+            if (keys['ArrowUp'] || keys['w'] || keys['W']) dragon.dy = -dragon.speed;
+            if (keys['ArrowDown'] || keys['s'] || keys['S']) dragon.dy = dragon.speed;
+            if (keys['ArrowLeft'] || keys['a'] || keys['A']) dragon.dx = -dragon.speed;
+            if (keys['ArrowRight'] || keys['d'] || keys['D']) dragon.dx = dragon.speed;
+        }
+        
         // Draw dragon using emoji
         function drawDragon() {
             ctx.save();
@@ -407,6 +418,9 @@
             
             frame++;
             
+            // Update dragon movement based on current keys
+            updateDragonMovement();
+            
             // Move dragon
             dragon.x += dragon.dx;
             dragon.y += dragon.dy;
@@ -567,29 +581,13 @@
             startGame();
         }
         
-        // Keyboard controls
+        // Keyboard controls - simplified
         document.addEventListener('keydown', (e) => {
             keys[e.key] = true;
-            
-            dragon.dx = 0;
-            dragon.dy = 0;
-            
-            if (keys['ArrowUp'] || keys['w'] || keys['W']) dragon.dy = -dragon.speed;
-            if (keys['ArrowDown'] || keys['s'] || keys['S']) dragon.dy = dragon.speed;
-            if (keys['ArrowLeft'] || keys['a'] || keys['A']) dragon.dx = -dragon.speed;
-            if (keys['ArrowRight'] || keys['d'] || keys['D']) dragon.dx = dragon.speed;
         });
         
         document.addEventListener('keyup', (e) => {
             keys[e.key] = false;
-            
-            dragon.dx = 0;
-            dragon.dy = 0;
-            
-            if (keys['ArrowUp'] || keys['w'] || keys['W']) dragon.dy = -dragon.speed;
-            if (keys['ArrowDown'] || keys['s'] || keys['S']) dragon.dy = dragon.speed;
-            if (keys['ArrowLeft'] || keys['a'] || keys['A']) dragon.dx = -dragon.speed;
-            if (keys['ArrowRight'] || keys['d'] || keys['D']) dragon.dx = dragon.speed;
         });
         
         // Initialize and start game loop
